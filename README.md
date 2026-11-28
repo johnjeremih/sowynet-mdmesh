@@ -156,6 +156,9 @@ service, checks GitHub Releases and verifies each release's minisign signature. 
 applies the update, with a database backup and an automatic rollback. [STRUCTURE.md](STRUCTURE.md) describes the
 code layout.
 
+For the Sowynet workspace, kiosk application and integration ownership boundary,
+see [docs/SOWYNET_INTEGRATION.md](docs/SOWYNET_INTEGRATION.md).
+
 ## ■ Roadmap
 
 - Done: the web console, the Device Owner agent, kiosk mode, app installs, location, signed updates, staged agent

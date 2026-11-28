@@ -9,6 +9,10 @@ Unreleased.
 
 ## Unreleased
 
+New
+- Document the Sowynet fork's device-plane and workspace-plane ownership
+  boundary; this change has no runtime behavior.
+
 ## v0.6.0 — 2026-11-27
 
 Upgrading
