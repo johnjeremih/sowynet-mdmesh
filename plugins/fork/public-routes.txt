@@ -8,3 +8,4 @@
 # PublicRouteInventoryTest fails the build on a route of a plugin in plugins/fork (a @Path, publicResources entry or
 # servlet that isn't below a /private/ segment) until it is listed here. Core ships this file with no routes and never
 # changes it, so your lines stay yours. See web/EXTENDING.md, "Public routes".
+/rest/plugins/sowynet-kiosk/public
