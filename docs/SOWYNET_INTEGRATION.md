@@ -30,8 +30,9 @@ tables directly.
 The intended first-boot flow is:
 
 1. An authorized workspace operator opens Kiosk Devices in Sowynet.
-2. Sowynet combines the setup Wi-Fi details with a one-time MDMesh enrollment
-   payload on the server.
+2. The Sowynet portal asks the `sowynet-kiosk` MDMesh fork plugin to mint a
+   one-time Device Owner token for the fixed SeatTap kiosk configuration. It
+   combines that payload with the setup Wi-Fi details on the server.
 3. The browser renders the combined Android provisioning QR for the operator.
 4. A factory-reset tablet scans the QR, becomes an MDMesh Device Owner and
    checks in.
@@ -42,6 +43,30 @@ The Wi-Fi password and bearer/enrollment values are secrets. They must never be
 written to workspace records, logs, analytics, or error messages. The combined
 QR payload is transient and is returned only for the explicit render/download
 operation.
+
+## Kiosk enrollment adapter
+
+`POST /rest/plugins/sowynet-kiosk/public/enrollments` is a server-to-server
+adapter for the Sowynet portal; it is not an owner-facing MDMesh console API.
+It accepts only an opaque SeatTap enrollment identifier and a Bearer service
+secret, then returns a short-lived Device Owner provisioning payload. It never
+receives workspace Wi-Fi credentials or a business owner's identity.
+The opaque enrollment identifier makes a portal retry idempotent: while its
+single-use token is still live, MDMesh returns the same provisioning token
+rather than minting another one.
+
+The MDMesh runtime requires these environment variables before the adapter is
+enabled:
+
+- `SOWYNET_KIOSK_SERVICE_TOKEN`: high-entropy secret shared only with the
+  SeatTap portal server;
+- `SOWYNET_KIOSK_CONFIGURATION_ID`: numeric MDMesh configuration containing
+  the SeatTap kiosk app and Device Owner policy.
+
+The SeatTap portal uses `MDMESH_SOWYNET_SERVICE_TOKEN` and may override the
+endpoint through `MDMESH_SOWYNET_ENROLLMENT_ENDPOINT`. The browser receives no
+MDMesh service credential or configuration identifier. Every QR response is
+`no-store` and should be cleared immediately after setup.
 
 ## Kiosk application boundary
 
