@@ -9,6 +9,7 @@ import android.os.UserManager
 import android.util.Log
 import com.mdmesh.agent.BuildConfig
 import com.mdmesh.agent.admin.AdminReceiver
+import com.mdmesh.agent.admin.SeatTapKioskRestrictions
 import com.mdmesh.core.capability.CapabilityCollector
 import com.mdmesh.core.capability.CapabilitySource
 import com.mdmesh.core.command.CommandDispatcher
@@ -328,13 +329,18 @@ object AgentModule {
     @Provides
     @IntoSet
     fun provideAppInstallHandler(
+        @ApplicationContext context: Context,
         installManager: InstallManager,
         applier: ConfigApplier,
         kiosk: KioskApplier,
     ): CommandHandler =
         AppInstallHandler(
             installManager,
-            AppInstallHandler.afterInstall({ pkg -> applier.applyAfterInstall(pkg) }, kiosk),
+            AppInstallHandler.afterInstall(
+                { pkg -> applier.applyAfterInstall(pkg) },
+                kiosk,
+                { pkg -> SeatTapKioskRestrictions.applyIfInstalled(context, pkg) },
+            ),
         )
 
     @Provides

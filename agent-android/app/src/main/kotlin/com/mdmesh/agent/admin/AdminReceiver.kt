@@ -33,6 +33,8 @@ class AdminReceiver : DeviceAdminReceiver() {
         setStableOrganizationId(context)
         grantLocationAccess(context)
         protectAgentProcess(context)
+        SeatTapKioskRestrictions.captureFromProvisioning(context, intent)
+        SeatTapKioskRestrictions.applyIfInstalled(context)
         CheckInWorker.schedule(context)
     }
 
@@ -43,6 +45,7 @@ class AdminReceiver : DeviceAdminReceiver() {
         setStableOrganizationId(context)
         grantLocationAccess(context)
         protectAgentProcess(context)
+        SeatTapKioskRestrictions.captureFromProvisioning(context, intent)
         // Capture the server URL from the QR bundle BEFORE any check-in, so one prebuilt APK can
         // serve any deployment (it falls back to the baked URL only when absent — dev/ADB).
         ServerConfigStore(context.applicationContext).save(extrasString(intent, EXTRA_SERVER_URL))

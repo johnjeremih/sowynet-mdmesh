@@ -84,8 +84,11 @@ class AppInstallHandler(
          * The agent's after-install steps: [rules] (the configuration's permission rules for the app), then the kiosk
          * guard, so a kiosk app installed while in kiosk is protected now; each runs whatever the other does.
          */
-        fun afterInstall(rules: suspend (packageName: String) -> Unit, kiosk: KioskApplier): suspend (String) -> Unit =
-            each(rules, { kiosk.reconcileGuard() })
+        fun afterInstall(
+            rules: suspend (packageName: String) -> Unit,
+            kiosk: KioskApplier,
+            vararg extraSteps: suspend (packageName: String) -> Unit,
+        ): suspend (String) -> Unit = each(rules, { kiosk.reconcileGuard() }, *extraSteps)
 
         /**
          * [steps] as one [afterInstall], each run whatever the one before did (a step that throws is logged and the
